@@ -1,0 +1,11 @@
+{
+  "name": "learn-cards",
+  "version": "1.0.0",
+  "description": "LearnCards — flash cards cute cho học tập (decks EN/VI, frontend, math; progress + streak)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

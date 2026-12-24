@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LearnCards — Flash cards cute cho tự học: EN/VI vocab, Frontend, Math. Progress + streak.">
+<title>LearnCards — Flashcards cute</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>📚</i><div>LearnCards</div></div>
+    <div class="tagline">Flash cards cute — lật thẻ, tự đánh giá, tiến bộ mỗi ngày</div>
+  </header>
+
+  <main>
+    <!-- ===== DECK SELECT ===== -->
+    <section id="deck-screen" class="screen">
+      <div class="deck-grid" id="deck-grid"></div>
+    </section>
+
+    <!-- ===== SESSION ===== -->
+    <section id="session-screen" class="screen hidden">
+      <div class="session-head">
+        <button id="btn-quit" class="btn-ghost">← Chọn bộ khác</button>
+        <div class="session-deck" id="session-deck"></div>
+        <div class="session-progress" id="session-progress"></div>
+      </div>
+
+      <div class="progressbar" aria-hidden="true"><div class="progressbar-fill" id="deck-progress"></div></div>
+
+      <div class="card-stage">
+        <div class="flip-card" id="flip-card" role="button" tabindex="0" aria-label="Lật thẻ">
+          <div class="flip-inner" id="flip-inner">
+            <div class="flip-face flip-front" id="flip-front">
+              <span class="flip-kicker">FRONT</span>
+              <div class="flip-text" id="flip-front-text">?</div>
+              <span class="flip-hint">Space / Enter để lật</span>
+            </div>
+            <div class="flip-face flip-back" id="flip-back">
+              <span class="flip-kicker back">BACK</span>
+              <div class="flip-text" id="flip-back-text">?</div>
+              <div class="flip-hint" id="flip-hint"></div>
+            </div>
+          </div>
+        </div>
+        <div class="stamp" id="mark-stamp"></div>
+      </div>
+
+      <div class="session-stats">
+        <div class="stat"><b id="stat-current">1</b><span>thẻ hiện tại</span></div>
+        <div class="stat"><b id="stat-mastered">0</b><span>đã nhớ ✓</span></div>
+        <div class="stat"><b id="stat-unmastered">0</b><span>chưa ✓</span></div>
+        <div class="stat"><b id="stat-accuracy">0%</b><span>độ chính xác</span></div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-prev" class="btn-ghost" title="Thẻ trước">◀</button>
+        <button id="btn-flip" class="btn-primary">🔄 Lật</button>
+        <button id="btn-next" class="btn-primary" title="Thẻ tiếp theo">▶</button>
+        <button id="btn-shuf" class="btn-ghost">🔀 Shuffle</button>
+      </div>
+
+      <div class="mark-row">
+        <button id="btn-mark-mastered" class="btn-ghost" title="Đánh dấu: đã nhớ">✓ Đã nhớ</button>
+        <button id="btn-mark-unmastered" class="btn-ghost danger" title="Đánh dấu: chưa nhớ">✗ Chưa nhớ</button>
+        <button id="btn-reset" class="btn-ghost" title="Reset tiến độ của bộ">🧹 Reset bộ</button>
+      </div>
+
+      <p class="keyboard-hint">Space = lật · ← → = trước / sau · S = shuffle · M = nhớ · U = chưa nhớ · Esc = thoát</p>
+    </section>
+  </main>
+
+  <footer>
+    LearnCards v1.0 • 📚 Study decks • Lưu tiến trình localStorage
+  </footer>
+</div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
